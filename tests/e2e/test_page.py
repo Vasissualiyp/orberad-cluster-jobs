@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 
 import pytest
-from agentctl_core.testing import browser
+from orberad.testing import browser
 from playwright.sync_api import expect
 
 from .conftest import PAGE, loaded, overflowing, rows
@@ -139,7 +139,7 @@ def test_refresh_spins_until_the_cluster_was_polled(app) -> None:
         expect(button).to_be_disabled()
         expect(button).not_to_have_class(re.compile("spin"), timeout=30000)
         assert sent[0].post_data_json == {"clusters": ["cluster1"], "via": "click"}
-        assert sent[0].headers["x-actl-via"] == "click"
+        assert sent[0].headers["x-orberad-via"] == "click"
 
 
 @pytest.mark.parametrize("theme", ["light", "dark"])

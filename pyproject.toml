@@ -3,9 +3,9 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "actl-cluster-jobs"
+name = "orberad-cluster-jobs"
 version = "0.1.0"
-description = "Your Slurm, PBS and tagged-process jobs beside your agents: a plugin for agentctl-core."
+description = "Your Slurm, PBS and tagged-process jobs beside your agents: a plugin for orberad."
 readme = "README.md"
 license = "AGPL-3.0-or-later"
 license-files = ["LICENSE"]
@@ -16,7 +16,7 @@ dependencies = []
 dev = ["pytest>=8", "pytest-timeout>=2.3", "playwright==1.64.0", "ruff==0.17.4"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/actl_cluster_jobs"]
+packages = ["src/orberad_cluster_jobs"]
 
 [tool.ruff]
 line-length = 100

@@ -1,14 +1,14 @@
 """A machine that is not the collector asks it through the node ops; `@job:` references."""
 
 import pytest
-from agentctl_core.kernel.errors import NotFound, Refused
-from agentctl_core.kernel.store import JsonStore
-from agentctl_core.testing import plugins
+from orberad.kernel.errors import NotFound, Refused
+from orberad.kernel.store import JsonStore
+from orberad.testing import plugins
 
-from actl_cluster_jobs import nodeops, refs, runtime, workers
-from actl_cluster_jobs.remote import Remote
 from cj_app import TREE, boot, cli, make_world
 from cj_world import queue_row
+from orberad_cluster_jobs import nodeops, refs, runtime, workers
+from orberad_cluster_jobs.remote import Remote
 
 AGENT = {"surface": "mcp", "human": False, "agent": "box1/claude-a1b2", "role": "owner"}
 PERSON = {"surface": "cli", "human": True, "agent": None, "role": "owner"}

@@ -1,4 +1,4 @@
-"""`actl cluster-jobs ls|show|register|refresh|watch|gc|guide`."""
+"""`orberad cluster-jobs ls|show|register|refresh|watch|gc|guide`."""
 
 from __future__ import annotations
 
@@ -6,9 +6,9 @@ import argparse
 import sys
 from typing import Any, TextIO
 
-from agentctl_core.agents import rails
-from agentctl_core.cli.output import emit_json
-from agentctl_core.kernel.errors import NotFound, Refused
+from orberad.agents import rails
+from orberad.cli.output import emit_json
+from orberad.kernel.errors import NotFound, Refused
 
 from . import clitext, runtime, service
 from .collector import Collector
@@ -90,7 +90,7 @@ def _unconfigured(command: str, args: argparse.Namespace, out: TextIO) -> int:
 def _me(name: str) -> str:
     agent = rails.cli_actor().agent
     if agent in (None, "unknown"):
-        raise Refused("bad_request", f"{name}: this is not an agent started by actl")
+        raise Refused("bad_request", f"{name}: this is not an agent started by orberad")
     return agent
 
 

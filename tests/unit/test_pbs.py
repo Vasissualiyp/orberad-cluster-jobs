@@ -1,6 +1,6 @@
 import json
 
-from actl_cluster_jobs import fixture, fixture_text, pbs
+from orberad_cluster_jobs import fixture, fixture_text, pbs
 
 CLUSTER = fixture.CONFIG.clusters[1]
 NOW = fixture.FIXED_START
@@ -55,7 +55,10 @@ def test_old_history_is_dropped():
 
 
 def test_no_jobs_is_not_a_failure():
-    out = b"@@ACTL-CJ-USER@@ alice\n@@ACTL-CJ-RC@@ list 0\n@@ACTL-CJ@@\n@@ACTL-CJ-RC@@ hlist 0\n"
+    out = (
+        b"@@ORBERAD-CJ-USER@@ alice\n@@ORBERAD-CJ-RC@@ list 0\n"
+        b"@@ORBERAD-CJ@@\n@@ORBERAD-CJ-RC@@ hlist 0\n"
+    )
     parsed = parse(out)
     assert (parsed.jobs, parsed.failed, parsed.history_ok) == ([], "", True)
 
@@ -64,8 +67,8 @@ def test_a_failed_list_or_broken_json_fails_the_poll():
     out = fixture_text.pbs_poll(0, FOLDERS)
     assert parse(out.replace(b"list 0", b"list 1")).failed == "qselect failed (exit 1)"
     assert parse(out[:400]).failed
-    head = b"@@ACTL-CJ-USER@@ alice\n@@ACTL-CJ-RC@@ list 0\n"
-    tail = b"@@ACTL-CJ-RC@@ full 1\n@@ACTL-CJ@@\n@@ACTL-CJ-RC@@ hlist 0\n"
+    head = b"@@ORBERAD-CJ-USER@@ alice\n@@ORBERAD-CJ-RC@@ list 0\n"
+    tail = b"@@ORBERAD-CJ-RC@@ full 1\n@@ORBERAD-CJ@@\n@@ORBERAD-CJ-RC@@ hlist 0\n"
     assert parse(head + b"{ broken\n" + tail).failed
     assert parse(head + tail).failed
     # a job that ended meanwhile: qstat says so with its exit code and still answers

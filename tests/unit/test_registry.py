@@ -3,15 +3,15 @@ from __future__ import annotations
 import dataclasses
 
 import pytest
-from agentctl_core.agents import records
-from agentctl_core.kernel.clock import FakeClock
-from agentctl_core.kernel.errors import RateLimited, Refused
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.kernel.store import JsonStore
+from orberad.agents import records
+from orberad.kernel.clock import FakeClock
+from orberad.kernel.errors import RateLimited, Refused
+from orberad.kernel.paths import Paths
+from orberad.kernel.store import JsonStore
 
-from actl_cluster_jobs import norm
-from actl_cluster_jobs.registry import Registry
-from actl_cluster_jobs.settings import Cluster, Config
+from orberad_cluster_jobs import norm
+from orberad_cluster_jobs.registry import Registry
+from orberad_cluster_jobs.settings import Cluster, Config
 
 A, B = "box1/claude-a1b2", "box1/claude-c3d4"
 CFG = Config(clusters=(Cluster(name="cluster1", scheduler="slurm", ssh="cluster1-login"),))

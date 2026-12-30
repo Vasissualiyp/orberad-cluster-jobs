@@ -1,6 +1,6 @@
 from collections import Counter
 
-from actl_cluster_jobs import fixture, fixture_text, slurm
+from orberad_cluster_jobs import fixture, fixture_text, slurm
 
 CLUSTER = fixture.CONFIG.clusters[0]
 NOW = fixture.FIXED_START

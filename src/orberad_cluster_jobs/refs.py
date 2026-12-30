@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from agentctl_core.kernel import redact
-from agentctl_core.kernel.errors import NotFound
+from orberad.kernel import redact
+from orberad.kernel.errors import NotFound
 
 from . import runtime, service
 

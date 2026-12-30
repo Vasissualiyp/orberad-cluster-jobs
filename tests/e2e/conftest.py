@@ -1,4 +1,4 @@
-"""Browser pages over a real `actl web serve` with this plugin. Every page's console must stay
+"""Browser pages over a real `orberad web serve` with this plugin. Every page's console must stay
 clean. `CJ_SHOTS=<directory>` keeps the pictures the tests take there."""
 
 from __future__ import annotations
@@ -12,7 +12,7 @@ import pytest
 
 pytest.importorskip("playwright.sync_api")
 
-from agentctl_core.testing import browser, plugins
+from orberad.testing import browser, plugins
 from playwright.sync_api import expect
 
 TREE = Path(__file__).resolve().parents[2]

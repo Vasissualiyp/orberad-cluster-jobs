@@ -6,14 +6,14 @@ import re
 from collections.abc import Callable, Mapping
 from typing import TYPE_CHECKING, Any
 
-from agentctl_core.agents import rates
-from agentctl_core.kernel.errors import ActlError, RateLimited
+from orberad.agents import rates
+from orberad.kernel.errors import OrberadError, RateLimited
 
-from actl_cluster_jobs.evidence import AgentFacts, write_store
-from actl_cluster_jobs.transitions import COUNTED
+from orberad_cluster_jobs.evidence import AgentFacts, write_store
+from orberad_cluster_jobs.transitions import COUNTED
 
 if TYPE_CHECKING:
-    from actl_cluster_jobs.settings import Config
+    from orberad_cluster_jobs.settings import Config
 
 PER_AGENT = 6
 WINDOW_S = 3600
@@ -28,7 +28,7 @@ JOB_ID = re.compile(
 STATE = re.compile(r"[A-Z_]{1,24}")
 # PBS gives negative codes to jobs it ended itself
 EXIT = re.compile(r"-?[0-9]{1,6}:[0-9]{1,6}")
-END = "A message from agentctl, not from the user."
+END = "A message from Orberad, not from the user."
 
 
 def message(t: Mapping[str, Any], job: Mapping[str, Any]) -> str | None:
@@ -142,6 +142,6 @@ class Notifier:
             return f"already {PER_AGENT} messages in the last hour"
         try:
             self.send(rec.ref, text, expect_since=rec.state_since or None, enter=True, force=False)
-        except (ActlError, OSError) as exc:
+        except (OrberadError, OSError) as exc:
             return str(exc)[:160]
         return None

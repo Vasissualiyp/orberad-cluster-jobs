@@ -1,11 +1,11 @@
 from __future__ import annotations
 
 import pytest
-from agentctl_core.kernel.clock import FakeClock
-from agentctl_core.kernel.errors import Refused
-from agentctl_core.kernel.store import JsonStore
+from orberad.kernel.clock import FakeClock
+from orberad.kernel.errors import Refused
+from orberad.kernel.store import JsonStore
 
-from actl_cluster_jobs.remote import Remote
+from orberad_cluster_jobs.remote import Remote
 
 A = "box1/claude-a1b2"
 VIEW = {

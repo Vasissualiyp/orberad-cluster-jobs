@@ -7,9 +7,9 @@ import secrets
 from collections.abc import Callable, Mapping
 from typing import Any
 
-from agentctl_core.agents import rates
-from agentctl_core.kernel import log
-from agentctl_core.kernel.errors import Refused, StoreError
+from orberad.agents import rates
+from orberad.kernel import log
+from orberad.kernel.errors import Refused, StoreError
 
 from . import norm
 from .registry_request import TOKEN_RE, pending_matches, process_id, validate
@@ -37,10 +37,10 @@ def family(cfg: Config, name: str) -> str:
 
 
 def hint_for(token: str) -> str:
-    # never "ACTL_JOB_TOKEN=<value>": core's redaction blanks that in a fleet tool's answer
+    # never "ORBERAD_JOB_TOKEN=<value>": core's redaction blanks that in a fleet tool's answer
     return (
         f"put the token {token} in --comment (Slurm), or pass it with qsub -v as the variable "
-        "ACTL_JOB_TOKEN (PBS)"
+        "ORBERAD_JOB_TOKEN (PBS)"
     )
 
 
@@ -52,7 +52,7 @@ def identity(
 ) -> str:
     """Whose job this is: an agent speaks only for itself, a person names the agent."""
     if caller_agent == "unknown":  # an agent this program did not start
-        raise Refused("bad_request", "no agent identity: this agent was not started by actl")
+        raise Refused("bad_request", "no agent identity: this agent was not started by orberad")
     if caller_agent:
         if requested and requested != caller_agent:
             raise Refused("not_yours", "an agent registers only its own jobs")

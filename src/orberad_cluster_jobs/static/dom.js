@@ -48,7 +48,7 @@ export const canAct = (sdk) => {
 /** A setting of this browser; storage that is full or refused only forgets. */
 export function load(key, fallback) {
   try {
-    const found = JSON.parse(localStorage.getItem('actl.cluster-jobs.' + key));
+    const found = JSON.parse(localStorage.getItem('orberad.cluster-jobs.' + key));
     return found ?? fallback;
   } catch {
     return fallback;
@@ -56,7 +56,7 @@ export function load(key, fallback) {
 }
 export function save(key, value) {
   try {
-    localStorage.setItem('actl.cluster-jobs.' + key, JSON.stringify(value));
+    localStorage.setItem('orberad.cluster-jobs.' + key, JSON.stringify(value));
   } catch {
     // not kept
   }

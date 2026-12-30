@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from actl_cluster_jobs.settings import example_toml, load
-from actl_cluster_jobs.settings_schema import SCHEMA
+from orberad_cluster_jobs.settings import example_toml, load
+from orberad_cluster_jobs.settings_schema import SCHEMA
 
 README = (Path(__file__).resolve().parents[2] / "README.md").read_text(encoding="utf-8")
 BLOCKS = re.findall(r"```toml\n(.*?)```", README, re.S)

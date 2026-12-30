@@ -17,7 +17,8 @@ def hint() -> str:
     return (
         "No cluster configured. Add one to config.toml:\n\n"
         f"{example_toml()}\n"
-        "`ssh` names an alias of your ~/.ssh/config; `host` names a machine of your actl inventory "
+        "`ssh` names an alias of your ~/.ssh/config; `host` names a machine of your orberad "
+        "inventory "
         "instead. These settings are read from config.toml only; restart the web server after a "
         "change."
     )

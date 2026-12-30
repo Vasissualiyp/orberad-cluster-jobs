@@ -9,13 +9,13 @@ import re
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 
-from agentctl_core.kernel import redact
+from orberad.kernel import redact
 
-from actl_cluster_jobs.attrib import tracker
-from actl_cluster_jobs.evidence import AgentFacts, read_store, write_store
+from orberad_cluster_jobs.attrib import tracker
+from orberad_cluster_jobs.evidence import AgentFacts, read_store, write_store
 
 if TYPE_CHECKING:
-    from actl_cluster_jobs import settings
+    from orberad_cluster_jobs import settings
 
 KINDS = ("claude", "opencode", "codex")
 OFFERED = 5

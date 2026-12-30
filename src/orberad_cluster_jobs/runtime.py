@@ -8,9 +8,9 @@ import threading
 from collections.abc import Iterator, Mapping
 from typing import Any
 
-from agentctl_core.hosts import fleet, inventory, node, route
-from agentctl_core.hosts import transport as core_transport
-from agentctl_core.kernel.errors import ActlError
+from orberad.hosts import fleet, inventory, node, route
+from orberad.hosts import transport as core_transport
+from orberad.kernel.errors import OrberadError
 
 from . import attrib, events, evidence, fixture, llmfallback, settings, state
 from .collector import Collector
@@ -103,7 +103,7 @@ def _fixture_cwds() -> list[str]:
 
 
 def _seed(store: Any, ticking: Any) -> None:
-    from agentctl_core.web.fixture import agent_refs
+    from orberad.web.fixture import agent_refs
 
     if store.read().get("entries"):
         return
@@ -122,14 +122,14 @@ def agents() -> list[evidence.AgentFacts]:
             cards = state.now.booted.services.require("core.backend").fleet(all=True).cards
             return [_card_facts(card) for card in cards]
         return evidence.facts(fleet.records(max_age=RECORDS_AGE_S), ticking.now())
-    except (ActlError, OSError) as exc:
+    except (OrberadError, OSError) as exc:
         state.now.api.log.warning("the agents cannot be read: %s", exc)
         return []
 
 
 def _card_facts(card: Any) -> evidence.AgentFacts:
     """A card of the fixture, which has no records."""
-    from agentctl_core.kernel.clock import parse
+    from orberad.kernel.clock import parse
 
     return evidence.AgentFacts(
         ref=card.ref,
@@ -217,7 +217,7 @@ def page_read_age_s() -> float | None:
 
 def count_read(ref: str | None) -> None:
     """The reads of one agent through the fleet tools; RateLimited when the minute is full."""
-    from agentctl_core.agents import rates
+    from orberad.agents import rates
 
     rates.take_named("cluster-jobs.read", ref or "unknown", READ_PER_MINUTE, 60)
 

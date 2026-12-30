@@ -1,16 +1,16 @@
 """The four fleet tools."""
 
 import pytest
-from agentctl_core.kernel import redact
-from agentctl_core.kernel.errors import RateLimited, Refused
-from agentctl_core.mcp import results
-from agentctl_core.mcp.identity import Caller
-from agentctl_core.model.types import Actor
-from agentctl_core.testing import plugins
+from orberad.kernel import redact
+from orberad.kernel.errors import RateLimited, Refused
+from orberad.mcp import results
+from orberad.mcp.identity import Caller
+from orberad.model.types import Actor
+from orberad.testing import plugins
 
-from actl_cluster_jobs import mcp, registry, service
 from cj_app import TREE, boot, make_world
 from cj_world import queue_row
+from orberad_cluster_jobs import mcp, registry, service
 
 AGENT = "box1/claude-a1b2"
 

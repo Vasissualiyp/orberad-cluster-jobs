@@ -7,7 +7,7 @@ import unicodedata
 from datetime import UTC, datetime
 from zoneinfo import ZoneInfo
 
-from agentctl_core.kernel import redact
+from orberad.kernel import redact
 
 CLASSES: tuple[str, ...] = ("pending", "running", "done", "failed", "cancelled", "other")
 

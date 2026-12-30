@@ -4,8 +4,8 @@ import re
 
 import pytest
 
-from actl_cluster_jobs import commands, reach
-from actl_cluster_jobs.settings import Cluster
+from orberad_cluster_jobs import commands, reach
+from orberad_cluster_jobs.settings import Cluster
 
 PROGRAMS = {
     "slurm_poll": {"squeue", "echo", "sacct", "true"},

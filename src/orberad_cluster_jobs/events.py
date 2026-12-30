@@ -5,10 +5,10 @@ from __future__ import annotations
 
 import threading
 
-from agentctl_core.agents import rates
-from agentctl_core.hosts import route
-from agentctl_core.kernel.errors import ActlError, RateLimited
-from agentctl_core.kernel.types import Event
+from orberad.agents import rates
+from orberad.hosts import route
+from orberad.kernel.errors import OrberadError, RateLimited
+from orberad.kernel.types import Event
 
 from . import state, transitions
 from .notify import Notifier
@@ -68,7 +68,7 @@ def _journal(row: dict) -> None:
         state.now.api.journal().append(
             Event(JOURNAL, data, scope=ref, origin=f"plugin:{state.now.api.owner}")
         )
-    except (ActlError, OSError, ValueError) as exc:
+    except (OrberadError, OSError, ValueError) as exc:
         state.now.api.log.warning("journal not written: %s", exc)
 
 
@@ -92,7 +92,7 @@ def _tell_owner(row: dict) -> None:
         service.note(OWNER_KIND, owner_text(row), url=url)
     except RateLimited:
         state.now.api.log.info("too many job notifications; one is dropped")
-    except (ActlError, OSError, ValueError) as exc:
+    except (OrberadError, OSError, ValueError) as exc:
         state.now.api.log.warning("notification not raised: %s", exc)
 
 

@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from agentctl_core.hosts import protocol
-from agentctl_core.kernel.errors import Refused
+from orberad.hosts import protocol
+from orberad.kernel.errors import Refused
 
 from . import runtime
 from .collector import Collector

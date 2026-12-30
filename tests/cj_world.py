@@ -4,7 +4,7 @@ import shutil
 import time
 from pathlib import Path
 
-from actl_cluster_jobs import reach
+from orberad_cluster_jobs import reach
 
 STANDINS = Path(__file__).resolve().parent / "standins"
 TOOLS = ("sh", "cat", "grep", "head", "tail", "id")
@@ -34,7 +34,7 @@ class World:
     def env(self) -> dict[str, str]:
         return {
             "CJ_STANDIN": str(self.answers),
-            "ACTL_SSH_BIN": str(self.bin / "ssh"),
+            "ORBERAD_SSH_BIN": str(self.bin / "ssh"),
         }
 
 

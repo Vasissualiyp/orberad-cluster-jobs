@@ -9,9 +9,9 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any, Protocol
 
-from agentctl_core.hosts import inventory as core_inventory
-from agentctl_core.hosts import transport as core_transport
-from agentctl_core.kernel.errors import Refused
+from orberad.hosts import inventory as core_inventory
+from orberad.hosts import transport as core_transport
+from orberad.kernel.errors import Refused
 
 from .commands import CUT_MARK, build
 from .norm import tidy
@@ -19,7 +19,7 @@ from .settings import Cluster
 
 OUT_CAP: int = 4 * 1024 * 1024
 # What `err` starts with when the plugin itself could not run anything.
-_OURS = "actl: "
+_OURS = "orberad: "
 _PROMPT = re.compile(
     rb"permission denied|host key verification failed|remote host identification has changed|"
     rb"passphrase|password|batch ?mode|keyboard-interactive",
@@ -57,7 +57,7 @@ def ssh_argv(alias: str, words: list[str]) -> list[str]:
         "LogLevel=ERROR",
     ]
     return [
-        os.environ.get("ACTL_SSH_BIN") or "ssh",
+        os.environ.get("ORBERAD_SSH_BIN") or "ssh",
         "-T",
         "-x",
         "-a",

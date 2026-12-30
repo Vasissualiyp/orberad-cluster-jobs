@@ -1,7 +1,7 @@
 import dataclasses
 import tomllib
 
-from actl_cluster_jobs import settings
+from orberad_cluster_jobs import settings
 
 ONE = {"name": "cluster1", "scheduler": "slurm", "ssh": "cluster1-login"}
 

@@ -1,12 +1,12 @@
 from types import SimpleNamespace
 
-from agentctl_core.kernel.clock import FakeClock, iso
-from agentctl_core.kernel.store import JsonStore
+from orberad.kernel.clock import FakeClock, iso
+from orberad.kernel.store import JsonStore
 
-from actl_cluster_jobs import norm
-from actl_cluster_jobs.attrib import Context, attribute, rel, tracker
-from actl_cluster_jobs.evidence import AgentFacts, History, Mentions
-from actl_cluster_jobs.waiting import waiting_on
+from orberad_cluster_jobs import norm
+from orberad_cluster_jobs.attrib import Context, attribute, rel, tracker
+from orberad_cluster_jobs.evidence import AgentFacts, History, Mentions
+from orberad_cluster_jobs.waiting import waiting_on
 
 T = 1_900_000_000.0
 MARK = "MARKERWORD"

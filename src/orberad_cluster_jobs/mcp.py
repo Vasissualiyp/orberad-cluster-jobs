@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from agentctl_core.kernel.errors import Refused
+from orberad.kernel.errors import Refused
 
 from . import runtime, service, view
 
@@ -44,7 +44,9 @@ def list_jobs(args: dict[str, Any], caller: Any) -> dict:
     out: dict[str, Any] = {"configured": True, "note": NOTE, "clusters": found["clusters"]}
     if args.get("mine", True):
         if caller.ref is None:
-            out["hint"] = "you are not an agent started by actl: pass mine=false to list all jobs"
+            out["hint"] = (
+                "you are not an agent started by orberad: pass mine=false to list all jobs"
+            )
             jobs = []
         else:
             jobs = mine(jobs, caller.ref)
@@ -62,7 +64,7 @@ def job(args: dict[str, Any], caller: Any) -> dict:
 def register(args: dict[str, Any], caller: Any) -> dict:
     """Always for the caller: there is no argument that names an agent."""
     if caller.ref is None:
-        raise Refused("bad_request", "no agent identity: this agent was not started by actl")
+        raise Refused("bad_request", "no agent identity: this agent was not started by orberad")
     return runtime.register(args, caller_agent=caller.ref, human=False, how="mcp")
 
 

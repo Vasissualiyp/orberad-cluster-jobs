@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from actl_cluster_jobs import _panel_state, runtime, state, web
+from orberad_cluster_jobs import _panel_state, runtime, state, web
 
 
 class Request:

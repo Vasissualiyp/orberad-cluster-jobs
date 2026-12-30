@@ -5,14 +5,14 @@ import json
 import os
 from pathlib import Path
 
-from agentctl_core.agents import records
-from agentctl_core.cli import main
-from agentctl_core.hosts import fleet
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.testing import plugins
+from orberad.agents import records
+from orberad.cli import main
+from orberad.hosts import fleet
+from orberad.kernel.paths import Paths
+from orberad.testing import plugins
 
-from actl_cluster_jobs import events, state
 from cj_world import World
+from orberad_cluster_jobs import events, state
 
 TREE = Path(__file__).resolve().parents[1]
 
@@ -33,7 +33,7 @@ ssh = "cluster2-login"
 
 
 def configure(home: Path, extra: str = "") -> None:
-    directory = Paths.from_env({"ACTL_HOME": str(home)}).config_d
+    directory = Paths.from_env({"ORBERAD_HOME": str(home)}).config_d
     directory.mkdir(parents=True, exist_ok=True)
     (directory / "20-cluster-jobs.toml").write_text(CONFIG.format(extra=extra))
 
@@ -50,7 +50,7 @@ def make_world(tmp_path, monkeypatch) -> World:
 
 
 def boot(extra: str = ""):
-    home = Path(os.environ["ACTL_HOME"])
+    home = Path(os.environ["ORBERAD_HOME"])
     configure(home, extra)
     booted = plugins.boot_with(TREE, home=home, backend="real")
     assert plugins.report_of(booted, "cluster-jobs").status == "ok"
@@ -75,7 +75,8 @@ def runtime_state():
 
 
 def home(extra: str = "") -> Path:
-    """This test's ACTL_HOME, set up for a process of its own: the plugin and the two clusters."""
-    made = plugins.home_with(TREE, Path(os.environ["ACTL_HOME"]))
+    """This test's ORBERAD_HOME, set up for a process of its own: the plugin and the two
+    clusters."""
+    made = plugins.home_with(TREE, Path(os.environ["ORBERAD_HOME"]))
     configure(made, extra)
     return made

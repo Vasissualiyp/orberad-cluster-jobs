@@ -1,4 +1,4 @@
-"""A real `actl mcp` process (it loads the node entry only) and the four tools."""
+"""A real `orberad mcp` process (it loads the node entry only) and the four tools."""
 
 import json
 import os
@@ -6,8 +6,8 @@ import subprocess
 import sys
 
 import pytest
-from agentctl_core.agents import records
-from agentctl_core.model.types import Agent
+from orberad.agents import records
+from orberad.model.types import Agent
 
 from cj_app import home, make_world
 from cj_world import queue_row
@@ -34,9 +34,9 @@ def talk(calls: list[tuple[str, dict]], agent: str = "claude-a1b2") -> list[dict
         for n, (method, params) in enumerate(requests)
     ]
     done = subprocess.run(
-        [sys.executable, "-P", "-m", "agentctl_core", "mcp"],
+        [sys.executable, "-P", "-m", "orberad", "mcp"],
         input="\n".join(lines) + "\n",
-        env={**os.environ, "ACTL_AGENT": agent},
+        env={**os.environ, "ORBERAD_AGENT": agent},
         capture_output=True,
         text=True,
         timeout=60,

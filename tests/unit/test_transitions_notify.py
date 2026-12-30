@@ -3,15 +3,15 @@ import logging
 from types import SimpleNamespace
 
 import pytest
-from agentctl_core.agents import records
-from agentctl_core.kernel.clock import FakeClock
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.kernel.store import JsonStore
+from orberad.agents import records
+from orberad.kernel.clock import FakeClock
+from orberad.kernel.paths import Paths
+from orberad.kernel.store import JsonStore
 
-from actl_cluster_jobs import norm
-from actl_cluster_jobs.evidence import AgentFacts
-from actl_cluster_jobs.notify import Notifier, message
-from actl_cluster_jobs.transitions import diff
+from orberad_cluster_jobs import norm
+from orberad_cluster_jobs.evidence import AgentFacts
+from orberad_cluster_jobs.notify import Notifier, message
+from orberad_cluster_jobs.transitions import diff
 
 REF = "box1/claude-a1b2"
 
@@ -87,7 +87,7 @@ def test_a_cluster_that_comes_back_gives_one_summary():
     assert (summary["event"], summary["finished"], summary["failed"]) == ("summary", 2, 1)
     assert message(summary, {}) == (
         "[job-event cluster=cluster1 event=summary finished=2 failed=1] "
-        "A message from agentctl, not from the user."
+        "A message from Orberad, not from the user."
     )
 
 
@@ -96,7 +96,7 @@ def test_the_line_is_built_from_validated_fields_only():
     (t,) = diff(view(job("1001", "running")), new)
     assert message(t, new["jobs"][0]) == (
         "[job-event cluster=cluster1 id=1001 event=finished state=COMPLETED exit=0:0 "
-        "elapsed=2:00:00] A message from agentctl, not from the user."
+        "elapsed=2:00:00] A message from Orberad, not from the user."
     )
     assert message({**t, "id": "1001 now"}, new["jobs"][0]) is None
     assert message({**t, "state": "DONE;rm"}, new["jobs"][0]) is None

@@ -9,10 +9,10 @@ from __future__ import annotations
 import re
 from collections.abc import Mapping
 
-MARK: str = "@@ACTL-CJ@@"
-RC_MARK = "@@ACTL-CJ-RC@@"  # "<mark> <word> <exit code>"
-USER_MARK = "@@ACTL-CJ-USER@@"  # "<mark> <remote user>"
-CUT_MARK = "@@ACTL-CJ-CUT@@"  # added by `reach` where it cut the output
+MARK: str = "@@ORBERAD-CJ@@"
+RC_MARK = "@@ORBERAD-CJ-RC@@"  # "<mark> <word> <exit code>"
+USER_MARK = "@@ORBERAD-CJ-USER@@"  # "<mark> <remote user>"
+CUT_MARK = "@@ORBERAD-CJ-CUT@@"  # added by `reach` where it cut the output
 
 SQUEUE_FMT: str = (
     "%i|~|%F|~|%K|~|%T|~|%r|~|%P|~|%a|~|%q|~|%D|~|%C|~|%b|~|%m|~|%l|~|%L|~|%M|~|%V|~|%S|~|%E|~|"
@@ -26,26 +26,29 @@ SACCT_FIELDS: str = (
 EFF_FIELDS: str = "JobID,TotalCPU,CPUTimeRAW,MaxRSS,ReqMem,AllocCPUS,Elapsed,State"
 
 _SLURM_POLL = (
-    'squeue --me -h -o "$1"; echo "@@ACTL-CJ-RC@@ squeue $?"; echo @@ACTL-CJ@@; '
-    'squeue --me --start -h -o "$2"; echo "@@ACTL-CJ-RC@@ start $?"; echo @@ACTL-CJ@@; '
+    'squeue --me -h -o "$1"; echo "@@ORBERAD-CJ-RC@@ squeue $?"; echo @@ORBERAD-CJ@@; '
+    'squeue --me --start -h -o "$2"; echo "@@ORBERAD-CJ-RC@@ start $?"; echo @@ORBERAD-CJ@@; '
     'sacct -X -n -P --delimiter=\'|~|\' -S "now-$3hours" -o "$4"; '
-    'echo "@@ACTL-CJ-RC@@ sacct $?"; true'
+    'echo "@@ORBERAD-CJ-RC@@ sacct $?"; true'
 )
 _SLURM_FILL = (
-    'scontrol show job -o "$1"; echo @@ACTL-CJ@@; sacct -n -P --delimiter=\'|~|\' -j "$1" -o "$2"'
+    'scontrol show job -o "$1"; '
+    'echo @@ORBERAD-CJ@@; sacct -n -P --delimiter=\'|~|\' -j "$1" -o "$2"'
 )
 # The ids of `qselect` that are job ids. "]" stands first in the bracket, as grep needs it.
 _PBS_IDS = "grep -E '^[0-9][][0-9A-Za-z._-]*$'"
 # `set -f`: an array id such as 3001[] must not be taken for a file pattern.
 _PBS_POLL = (
-    'set -f; u=$(id -un); echo "@@ACTL-CJ-USER@@ $u"; '
-    'ids=$(qselect -u "$u"); echo "@@ACTL-CJ-RC@@ list $?"; '
+    'set -f; u=$(id -un); echo "@@ORBERAD-CJ-USER@@ $u"; '
+    'ids=$(qselect -u "$u"); echo "@@ORBERAD-CJ-RC@@ list $?"; '
     f'ids=$(printf \'%s\\n\' "$ids" | {_PBS_IDS} | head -n "$1"); '
-    'if [ -n "$ids" ]; then qstat -f -F json $ids; r=$?; echo; echo "@@ACTL-CJ-RC@@ full $r"; fi; '
-    "echo @@ACTL-CJ@@; "
-    'h=$(qselect -x -s F -u "$u"); echo "@@ACTL-CJ-RC@@ hlist $?"; '
+    'if [ -n "$ids" ]; then qstat -f -F json $ids; r=$?; echo; echo "@@ORBERAD-CJ-RC@@ full $r"; '
+    "fi; "
+    "echo @@ORBERAD-CJ@@; "
+    'h=$(qselect -x -s F -u "$u"); echo "@@ORBERAD-CJ-RC@@ hlist $?"; '
     f"h=$(printf '%s\\n' \"$h\" | {_PBS_IDS} | tail -n 200); "
-    'if [ -n "$h" ]; then qstat -x -f -F json $h; r=$?; echo; echo "@@ACTL-CJ-RC@@ hfull $r"; fi; '
+    'if [ -n "$h" ]; then qstat -x -f -F json $h; r=$?; echo; echo "@@ORBERAD-CJ-RC@@ hfull $r"; '
+    "fi; "
     "true"
 )
 _PBS_FILL = 'qstat -x -f -F json "$1"'
@@ -118,7 +121,7 @@ def build(name: str, *args: str) -> list[str]:
     for number, (check, value) in enumerate(zip(checks, args, strict=True), 1):
         if not isinstance(value, str) or value.startswith("-") or check(value) is not True:
             raise ValueError(f"{name}: argument {number} is not allowed")
-    return ["sh", "-c", SCRIPTS[name], "actl-cj", *args]
+    return ["sh", "-c", SCRIPTS[name], "orberad-cj", *args]
 
 
 def slurm_poll_args(hours: int) -> tuple[str, ...]:

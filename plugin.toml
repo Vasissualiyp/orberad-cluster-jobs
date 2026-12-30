@@ -25,7 +25,7 @@ services = [
 [uses]
 network = [
   "ssh to the login and interactive nodes named in [plugins.cluster-jobs]",
-  "the collector machine through actl node calls",
+  "the collector machine through orberad node calls",
 ]
 files = ["on login nodes, read only: the snapshot_file and csv files named in the settings"]
 programs = [
@@ -35,5 +35,5 @@ programs = [
 ]
 
 [entry]
-python = "actl_cluster_jobs:contributor"
-node = "actl_cluster_jobs.node:contributor"
+python = "orberad_cluster_jobs:contributor"
+node = "orberad_cluster_jobs.node:contributor"

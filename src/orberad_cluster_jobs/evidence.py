@@ -9,8 +9,8 @@ from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from typing import Any
 
-from agentctl_core.kernel.clock import parse
-from agentctl_core.kernel.errors import ActlError
+from orberad.kernel.clock import parse
+from orberad.kernel.errors import OrberadError
 
 STATES_KEPT = 200
 STATES_S = 48 * 3600
@@ -73,14 +73,14 @@ def read_store(store: Any) -> dict:
     """A store a newer version wrote, or a broken one, is ignored rather than crashed on."""
     try:
         return store.read()
-    except (ActlError, OSError):
+    except (OrberadError, OSError):
         return {}
 
 
 def write_store(store: Any, change: Callable[[dict], dict | None]) -> None:
     try:
         store.update(change)
-    except (ActlError, OSError):
+    except (OrberadError, OSError):
         return  # evidence is a cache: without it attribution only knows less
 
 
@@ -191,7 +191,7 @@ class Mentions:
     def _read(self, ref: str) -> list[tuple[float, str]] | None:
         try:
             page = self.transcript(ref)
-        except (ActlError, OSError):
+        except (OrberadError, OSError):
             return None
         return [
             (parse(turn.ts), f"{tool.summary}\n{json.dumps(tool.input, ensure_ascii=False)}")

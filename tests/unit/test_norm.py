@@ -1,6 +1,6 @@
 import pytest
 
-from actl_cluster_jobs import norm
+from orberad_cluster_jobs import norm
 
 
 @pytest.mark.parametrize(

@@ -1,10 +1,10 @@
 from types import SimpleNamespace
 
-from agentctl_core.kernel.clock import FakeClock, iso
-from agentctl_core.kernel.store import JsonStore
-from agentctl_core.kernel.types import Event
+from orberad.kernel.clock import FakeClock, iso
+from orberad.kernel.store import JsonStore
+from orberad.kernel.types import Event
 
-from actl_cluster_jobs.evidence import History, Mentions
+from orberad_cluster_jobs.evidence import History, Mentions
 
 T = 1_900_000_000.0
 REF = "box1/claude-a1b2"

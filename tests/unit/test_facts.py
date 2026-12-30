@@ -3,12 +3,12 @@
 import json
 
 import pytest
-from agentctl_core.agents import records
-from agentctl_core.kernel.journal import Tailer
-from agentctl_core.kernel.store import JsonStore
-from agentctl_core.model.types import Agent
+from orberad.agents import records
+from orberad.kernel.journal import Tailer
+from orberad.kernel.store import JsonStore
+from orberad.model.types import Agent
 
-from actl_cluster_jobs import evidence
+from orberad_cluster_jobs import evidence
 
 NOW = 1_900_000_000.0
 

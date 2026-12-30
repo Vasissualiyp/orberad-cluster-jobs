@@ -1,10 +1,10 @@
-"""What `actl cluster-jobs` prints (ported from the old program's job command)."""
+"""What `orberad cluster-jobs` prints (ported from the old program's job command)."""
 
 from __future__ import annotations
 
 import datetime
 
-from agentctl_core.cli.output import clean, fit, pad
+from orberad.cli.output import clean, fit, pad
 
 from . import norm, view
 

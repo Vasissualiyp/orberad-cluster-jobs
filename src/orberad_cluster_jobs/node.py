@@ -1,12 +1,13 @@
-"""The node entry: the node ops and the fleet tools (`actl mcp` and `actl node call` load nothing
-else). Standard library and the core kernel only; handlers import the rest when first called."""
+"""The node entry: the node ops and the fleet tools (`orberad mcp` and `orberad node call` load
+nothing else). Standard library and the core kernel only; handlers import the rest when first
+called."""
 
 from __future__ import annotations
 
 from typing import Any
 
-from agentctl_core.kernel.contrib import McpTool, NodeOp
-from agentctl_core.kernel.lazy import lazy
+from orberad.kernel.contrib import McpTool, NodeOp
+from orberad.kernel.lazy import lazy
 
 from . import state
 
@@ -70,13 +71,13 @@ class ClusterJobsNode:
             tool = McpTool(
                 name,
                 schema,
-                lazy(f"actl_cluster_jobs.mcp:{handler}"),
+                lazy(f"orberad_cluster_jobs.mcp:{handler}"),
                 rails="read",
                 description=text + suffix,
             )
             api.points.contribute("core.mcp_tools", tool)
         for op in OPS:
-            handler = lazy(f"actl_cluster_jobs.nodeops:{op}")
+            handler = lazy(f"orberad_cluster_jobs.nodeops:{op}")
             api.points.contribute("core.node_ops", NodeOp(f"cluster-jobs.{op}", handler))
         api.on_ready(state.bind)
 

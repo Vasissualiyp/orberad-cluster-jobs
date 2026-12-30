@@ -1,5 +1,5 @@
-from actl_cluster_jobs import fixture_text, hints, norm, procs, snapshot
-from actl_cluster_jobs.settings import Cluster
+from orberad_cluster_jobs import fixture_text, hints, norm, procs, snapshot
+from orberad_cluster_jobs.settings import Cluster
 
 NOW = 1_900_000_000.0
 CLUSTER = Cluster(name="interactive1", scheduler="processes", nodes=("node01",))

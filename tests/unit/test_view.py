@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from actl_cluster_jobs import norm, view
-from actl_cluster_jobs.settings import Cluster, Config
+from orberad_cluster_jobs import norm, view
+from orberad_cluster_jobs.settings import Cluster, Config
 
 NOW = 1_900_000_000.0
 CFG = Config(clusters=(Cluster(name="cluster1", scheduler="slurm", ssh="cluster1-login"),))

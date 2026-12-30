@@ -6,8 +6,8 @@ from __future__ import annotations
 import re
 
 import pytest
-from agentctl_core.testing import browser
-from agentctl_core.web.fixture import agent_refs
+from orberad.testing import browser
+from orberad.web.fixture import agent_refs
 from playwright.sync_api import expect
 
 from .conftest import PAGE

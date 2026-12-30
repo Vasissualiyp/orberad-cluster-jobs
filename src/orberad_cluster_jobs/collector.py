@@ -11,7 +11,7 @@ from collections.abc import Callable, Iterator, Mapping
 from pathlib import Path
 from typing import Any
 
-from agentctl_core.kernel.errors import StoreError
+from orberad.kernel.errors import StoreError
 
 from . import collector_poll, commands, norm, slurm, transitions, view
 from .registry import Registry

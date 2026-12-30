@@ -1,12 +1,12 @@
-"""`actl cluster-jobs` against the stand-ins."""
+"""`orberad cluster-jobs` against the stand-ins."""
 
 import pytest
-from agentctl_core.kernel.clock import FakeClock
-from agentctl_core.testing import plugins
+from orberad.kernel.clock import FakeClock
+from orberad.testing import plugins
 
-from actl_cluster_jobs import runtime
 from cj_app import TREE, boot, cli, cli_json, make_world, runtime_state
 from cj_world import queue_row
+from orberad_cluster_jobs import runtime
 
 AGENT = "box1/claude-a1b2"
 
@@ -19,8 +19,8 @@ def world(tmp_path, monkeypatch):
 @pytest.fixture
 def person(monkeypatch):
     """The tests may run inside an agent; these stand in for a person."""
-    monkeypatch.delenv("ACTL_AGENT", raising=False)
-    monkeypatch.setattr("agentctl_core.agents.rails._under_harness", lambda pid, proc: False)
+    monkeypatch.delenv("ORBERAD_AGENT", raising=False)
+    monkeypatch.setattr("orberad.agents.rails._under_harness", lambda pid, proc: False)
 
 
 def test_nothing_configured_says_how_to(person):
@@ -50,7 +50,7 @@ def test_register_as_a_person_and_as_an_agent(world, person, monkeypatch):
     args = ("register", "--cluster", "cluster1", "--id", "1001")
     assert cli(booted, *args)[0] == 2  # a person names the agent
     assert cli(booted, *args, "--agent", "box1/claude-none")[0] == 2  # that must exist
-    monkeypatch.setenv("ACTL_AGENT", "claude-a1b2")
+    monkeypatch.setenv("ORBERAD_AGENT", "claude-a1b2")
     assert cli(booted, *args, "--agent", AGENT)[0] == 2  # an agent does not name one
     got = cli_json(booted, *args)
     assert got["key"] == "cluster1/1001" and got["token"].startswith("aj-")
@@ -62,7 +62,7 @@ def test_register_as_a_person_and_as_an_agent(world, person, monkeypatch):
 
 def test_an_unknown_agent_registers_nothing(world, person, monkeypatch):
     booted = boot()
-    monkeypatch.setattr("agentctl_core.agents.rails._under_harness", lambda pid, proc: True)
+    monkeypatch.setattr("orberad.agents.rails._under_harness", lambda pid, proc: True)
     status, _, err = cli(booted, "register", "--cluster", "cluster1", "--id", "1001")
     assert status == 2 and "identity" in err
 

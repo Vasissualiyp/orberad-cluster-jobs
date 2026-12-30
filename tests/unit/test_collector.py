@@ -5,16 +5,16 @@ import logging
 import threading
 
 import pytest
-from agentctl_core.kernel.clock import FakeClock
-from agentctl_core.kernel.store import JsonStore
+from orberad.kernel.clock import FakeClock
+from orberad.kernel.store import JsonStore
 
-from actl_cluster_jobs.collector import Collector
-from actl_cluster_jobs.reach import Result
-from actl_cluster_jobs.registry import Registry
-from actl_cluster_jobs.settings import Cluster, Config
+from orberad_cluster_jobs.collector import Collector
+from orberad_cluster_jobs.reach import Result
+from orberad_cluster_jobs.registry import Registry
+from orberad_cluster_jobs.settings import Cluster, Config
 
 A = "box1/claude-a1b2"
-MARK, RC = "@@ACTL-CJ@@", "@@ACTL-CJ-RC@@"
+MARK, RC = "@@ORBERAD-CJ@@", "@@ORBERAD-CJ-RC@@"
 
 
 def squeue_row(job_id="1001", state="RUNNING"):

@@ -6,7 +6,7 @@ import re
 from collections.abc import Mapping
 from typing import Any
 
-from agentctl_core.kernel.errors import Refused
+from orberad.kernel.errors import Refused
 
 from . import norm
 from .settings import Cluster, Config, cluster_named

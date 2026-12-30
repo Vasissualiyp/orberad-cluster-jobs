@@ -14,15 +14,15 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from agentctl_core import agents
-from agentctl_core.agents import records
-from agentctl_core.auth.pairing import Pairing
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.model.types import Actor, StartSpec
-from agentctl_core.testing import browser, plugins, web
-from agentctl_core.testing.agents import wait_state
-from agentctl_core.testing.tmux import wait_for
-from agentctl_core.web.cmd import new_pairing
+from orberad import agents
+from orberad.agents import records
+from orberad.auth.pairing import Pairing
+from orberad.kernel.paths import Paths
+from orberad.model.types import Actor, StartSpec
+from orberad.testing import browser, plugins, web
+from orberad.testing.agents import wait_state
+from orberad.testing.tmux import wait_for
+from orberad.web.cmd import new_pairing
 from playwright.sync_api import expect
 
 from cj_app import TREE, home, make_world
@@ -95,7 +95,7 @@ def server(world: Any, tmp_path: Path, real_tmux_bin: str) -> Iterator[web.Serve
         f'local = "{tmp_path}"\n'
     )
     made = home(extra)
-    config = Paths.from_env({"ACTL_HOME": str(made)}).config_d / "20-cluster-jobs.toml"
+    config = Paths.from_env({"ORBERAD_HOME": str(made)}).config_d / "20-cluster-jobs.toml"
     config.write_text(config.read_text() + THIRD)
     with web.ServerProcess() as running:
         yield running
@@ -227,7 +227,7 @@ def test_the_web_cannot_say_which_machines_are_asked(server) -> None:
         for name, value in refused.items():
             status = page.evaluate(
                 """async (values) => {
-                  const { api } = await import('@actl/sdk');
+                  const { api } = await import('@orberad/sdk');
                   try {
                     await api.post('/api/settings', { owner: 'cluster-jobs', values });
                     return 'saved';
@@ -249,7 +249,7 @@ def test_a_dropped_job_reaches_the_agent_with_its_facts(server, agent, theme, pi
         root = {"type": "split", "dir": "h", "ratio": 0.6, "a": jobs, "b": talk}
         page.evaluate(
             """async (body) => {
-              const { api } = await import('@actl/sdk');
+              const { api } = await import('@orberad/sdk');
               await api.post('/api/workspaces/w-jobs', body);
             }""",
             {"name": "Jobs", "root": root, "expect_rev": 0},
@@ -285,7 +285,7 @@ def test_a_dropped_job_reaches_the_agent_with_its_facts(server, agent, theme, pi
 @pytest.mark.parametrize("theme", ["light", "dark"])
 @pytest.mark.parametrize("size", ["desktop", "phone"])
 def test_nothing_configured_says_what_to_write(tmp_path, size, theme, pictures) -> None:
-    plugins.home_with(TREE, tmp_path / "actl")
+    plugins.home_with(TREE, tmp_path / "orberad")
     view = browser.PHONE if size == "phone" else browser.DESKTOP
     with web.ServerProcess() as bare, browser.browser_page("chromium", view, theme) as page:
         watch = browser.watch_console(page)

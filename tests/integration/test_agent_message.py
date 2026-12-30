@@ -2,15 +2,15 @@
 tmux server, the stand-ins as the cluster, and the plugin's own way from poll to send."""
 
 import pytest
-from agentctl_core import agents
-from agentctl_core.agents import records
-from agentctl_core.model.types import Actor, StartSpec
-from agentctl_core.testing.agents import wait_state
-from agentctl_core.testing.tmux import wait_for
+from orberad import agents
+from orberad.agents import records
+from orberad.model.types import Actor, StartSpec
+from orberad.testing.agents import wait_state
+from orberad.testing.tmux import wait_for
 
-from actl_cluster_jobs import events, runtime
 from cj_app import boot, make_world, runtime_state
 from cj_world import queue_row
+from orberad_cluster_jobs import events, runtime
 
 PERSON = Actor("cli", human=True)
 
@@ -73,7 +73,7 @@ def test_the_end_of_a_job_reaches_its_agent(world, tmp_path, monkeypatch):
 
     line = "reply: [job-event cluster=cluster1 id=1001 event=finished state=COMPLETED"
     wait_for(lambda: agents.get(rec.key).last_output.startswith(line), timeout=30)
-    assert agents.get(rec.key).last_output.endswith("A message from agentctl, not from the user.")
+    assert agents.get(rec.key).last_output.endswith("A message from Orberad, not from the user.")
     wait_state(rec.key, "done")
 
     names = [e.name for e in published.events]

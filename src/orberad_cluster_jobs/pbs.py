@@ -156,7 +156,7 @@ def _job(job_id: str, row: dict, cluster: Cluster) -> dict:
         account=_word(row.get("Account_Name")),
         name=norm.clean(str(row.get("Job_Name") or ""), 200),
         workdir=_word(_variable(listed, "PBS_O_WORKDIR"), _PATH_CAP),
-        token=norm.find_token(_variable(listed, "ACTL_JOB_TOKEN")),
+        token=norm.find_token(_variable(listed, "ORBERAD_JOB_TOKEN")),
         stdout=_file(row.get("Output_Path")),
         stderr=_file(row.get("Error_Path")),
         dependency=norm.clean(str(row.get("depend") or ""), 300),

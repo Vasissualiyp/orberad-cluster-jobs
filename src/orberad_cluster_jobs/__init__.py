@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from agentctl_core.kernel.contrib import (
+from orberad.kernel.contrib import (
     AssetBundle,
     CliCommand,
     NotifyKind,
@@ -19,7 +19,7 @@ from agentctl_core.kernel.contrib import (
     TimelineKind,
     Worker,
 )
-from agentctl_core.kernel.lazy import lazy
+from orberad.kernel.lazy import lazy
 
 from . import state
 from .settings_schema import SCHEMA
@@ -83,7 +83,7 @@ class ClusterJobs:
         add = api.points.contribute
         add("core.settings", SettingsSchema(self.id, "server", SCHEMA))
         for method, path, name, policy in _ROUTES:
-            handler = lazy(f"actl_cluster_jobs.web:{name}")
+            handler = lazy(f"orberad_cluster_jobs.web:{name}")
             add("core.routes", Route(method, _API + path, handler, policy))
         add("core.rate_limits", RateCategory("cluster-jobs-refresh", 6))
         add(
@@ -91,11 +91,11 @@ class ClusterJobs:
             CliCommand(
                 self.id,
                 "cluster jobs: list, show, register, wait",
-                "actl_cluster_jobs.cli:Command",
+                "orberad_cluster_jobs.cli:Command",
             ),
         )
         for name, when, every in (("watch", "watched", 30), ("notify", "always", 60)):
-            run = lazy(f"actl_cluster_jobs.workers:{name}_pass")
+            run = lazy(f"orberad_cluster_jobs.workers:{name}_pass")
             add("core.workers", Worker(f"cluster-jobs.{name}", run, every=every, when=when))
         add("core.sse_events", SseEvent("cluster-jobs.changed", role="viewer"))
         add("core.sse_events", SseEvent("cluster-jobs.transition", role="viewer"))
@@ -107,7 +107,7 @@ class ClusterJobs:
             ),
         )
         add("core.panel_types", PanelType("cluster-jobs.jobs", _panel_state))
-        add("core.refs", RefResolver("job", lazy("actl_cluster_jobs.refs:resolve")))
+        add("core.refs", RefResolver("job", lazy("orberad_cluster_jobs.refs:resolve")))
         add("core.notify_kinds", NotifyKind("cluster-jobs.job", "Cluster job ended", default=False))
         add("core.timeline_kinds", TimelineKind("x.cluster-jobs.job", _TIMELINE_FIELDS, glyph="J"))
         api.services.provide("cluster-jobs.jobs", _Lazy(), version="1.0")

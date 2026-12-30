@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as L from '../../src/actl_cluster_jobs/static/jobslogic.js';
+import * as L from '../../src/orberad_cluster_jobs/static/jobslogic.js';
 
 const NOW = Date.parse('2030-03-17T14:00:00Z') / 1000;
 const job = (o = {}) => ({

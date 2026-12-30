@@ -214,7 +214,7 @@ def _pbs(
 ) -> dict:
     variables = {"PBS_O_WORKDIR": folder, "SECRET_TOKEN": SECRET}
     if token:
-        variables["ACTL_JOB_TOKEN"] = token
+        variables["ORBERAD_JOB_TOKEN"] = token
     return {
         "Job_Name": name,
         "Job_Owner": f"{owner}@login.example.com",

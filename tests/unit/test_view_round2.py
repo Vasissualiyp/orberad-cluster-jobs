@@ -1,6 +1,6 @@
 """Folded arrays for a viewer, an array counted once, and the comeback after a snapshot."""
 
-from actl_cluster_jobs import transitions, view
+from orberad_cluster_jobs import transitions, view
 
 
 def row(job_id, cls="running", **more):

@@ -5,11 +5,11 @@ import threading
 import tomllib
 from pathlib import Path
 
-from agentctl_core import builtin
-from agentctl_core.kernel import config
-from agentctl_core.kernel.boot import boot
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.testing import plugins
+from orberad import builtin
+from orberad.kernel import config
+from orberad.kernel.boot import boot
+from orberad.kernel.paths import Paths
+from orberad.testing import plugins
 
 TREE = Path(__file__).resolve().parents[2]
 TOOLS = [f"cluster-jobs_{n}" for n in ("guide", "job", "list", "register")]
@@ -52,8 +52,8 @@ def test_what_it_contributes():
 
 
 def test_the_node_entry_has_the_tools_and_the_ops():
-    home = plugins.home_with(TREE, Path(os.environ["ACTL_HOME"]))
-    paths = Paths.from_env({"ACTL_HOME": str(home)})
+    home = plugins.home_with(TREE, Path(os.environ["ORBERAD_HOME"]))
+    paths = Paths.from_env({"ORBERAD_HOME": str(home)})
     settings = config.load(paths)
     found = builtin.light_contributors(config=settings, env=dict(os.environ))
     booted = boot(found, paths=paths, config=settings, surface="cli")
@@ -67,7 +67,7 @@ def test_the_node_entry_has_the_tools_and_the_ops():
 
 def test_register_writes_nothing_and_starts_nothing():
     plugins.boot_with(TREE, backend="real")  # the imports
-    home = Path(os.environ["ACTL_HOME"])
+    home = Path(os.environ["ORBERAD_HOME"])
     before = set(threading.enumerate())
     plugins.boot_with(TREE, home=home, backend="real")
     # core's own: the loader's watchdog, and a thread for the declared subscription

@@ -1,6 +1,6 @@
-# actl-cluster-jobs
+# orberad-cluster-jobs
 
-A plugin of [agentctl-core](https://github.com/Vasissualiyp/agentctl-core): one list of your batch jobs on all your
+A plugin of [Orberad](https://github.com/Vasissualiyp/orberad): one list of your batch jobs on all your
 clusters, beside the agents that submitted them.
 
 ![The Jobs page: a block per cluster with counts and capacity, one row per job with its agent](docs/screenshots/page.png)
@@ -20,24 +20,24 @@ It only reads. It never submits, changes or cancels a job. With nothing configur
 
 ## What you need
 
-- agentctl-core 1.13 or newer (below 2), and `ssh` on the machine that polls.
+- Orberad 1.13 or newer (below 2), and `ssh` on the machine that polls.
 - An account on each cluster, reached with your own ssh keys: every alias you name must work without a prompt
   (BatchMode), so no password, passphrase or host key question.
 - Slurm or PBS commands that a non-interactive ssh session finds. Try `ssh cluster1-login squeue --version` (or
   `qstat --version`). If that says `command not found`, set the PATH for non-interactive shells on the cluster.
-- Optional: the plugin [ssh-gateways](https://github.com/Vasissualiyp/actl-ssh-gateways), for a `transport` on a
+- Optional: the plugin [ssh-gateways](https://github.com/Vasissualiyp/orberad-ssh-gateways), for a `transport` on a
   cluster.
 
 ## Install
 
-1. Install [agentctl-core](https://github.com/Vasissualiyp/agentctl-core).
+1. Install [Orberad](https://github.com/Vasissualiyp/orberad).
 2. Add the plugin:
 
    ```sh
-   actl plugin add https://github.com/Vasissualiyp/actl-cluster-jobs
+   orberad plugin add https://github.com/Vasissualiyp/orberad-cluster-jobs
    ```
 
-3. Name a cluster in `~/.config/agentctl-core/config.toml`:
+3. Name a cluster in `~/.config/orberad/config.toml`:
 
 ```toml
 [plugins.cluster-jobs]
@@ -49,29 +49,29 @@ scheduler = "slurm"
 ssh = "cluster1-login"      # an alias of your ~/.ssh/config that works with BatchMode
 ```
 
-4. Run `actl web restart`.
-5. Open **Jobs** (`g` then `j`; under More on a phone), or run `actl cluster-jobs ls --fresh`.
+4. Run `orberad web restart`.
+5. Open **Jobs** (`g` then `j`; under More on a phone), or run `orberad cluster-jobs ls --fresh`.
 
 With `collector` set, install the plugin on that machine and on the others.
 
-**From a checkout** instead of `actl plugin add`, name the directory in `config.toml`, then restart:
+**From a checkout** instead of `orberad plugin add`, name the directory in `config.toml`, then restart:
 
 ~~~toml
 [plugins]
-paths = ["/home/alice/src/actl-cluster-jobs"]
+paths = ["/home/alice/src/orberad-cluster-jobs"]
 ~~~
 
 **Update, switch off, remove:**
 
 ```sh
-actl plugin update cluster-jobs
-actl plugin disable cluster-jobs       # and: actl plugin enable cluster-jobs
-actl plugin remove cluster-jobs        # keeps its settings and state; --purge deletes them
-actl web restart                # after any of these
+orberad plugin update cluster-jobs
+orberad plugin disable cluster-jobs       # and: orberad plugin enable cluster-jobs
+orberad plugin remove cluster-jobs        # keeps its settings and state; --purge deletes them
+orberad web restart                # after any of these
 ```
 
 A directory named in `paths` cannot be removed with `remove`: take it out of the file. See
-[Plugins](https://github.com/Vasissualiyp/agentctl-core/blob/main/docs/plugins.md).
+[Plugins](https://github.com/Vasissualiyp/orberad/blob/main/docs/plugins.md).
 
 ## Use it
 
@@ -88,13 +88,13 @@ The pictures show invented clusters and jobs.
 In a terminal:
 
 ```
-actl cluster-jobs ls [--state S] [--cluster C] [--agent REF] [--fresh]   # no subcommand: ls
-actl cluster-jobs show CLUSTER/ID
-actl cluster-jobs refresh [CLUSTER ...]
-actl cluster-jobs watch CLUSTER/ID... [--until done|start|change] [--timeout 3600] [--every S]
-actl cluster-jobs register --cluster C --id ID [--agent REF] [--notify] [--track]
-actl cluster-jobs gc                       # drop old registrations
-actl cluster-jobs guide                    # how agents use this
+orberad cluster-jobs ls [--state S] [--cluster C] [--agent REF] [--fresh]   # no subcommand: ls
+orberad cluster-jobs show CLUSTER/ID
+orberad cluster-jobs refresh [CLUSTER ...]
+orberad cluster-jobs watch CLUSTER/ID... [--until done|start|change] [--timeout 3600] [--every S]
+orberad cluster-jobs register --cluster C --id ID [--agent REF] [--notify] [--track]
+orberad cluster-jobs gc                       # drop old registrations
+orberad cluster-jobs guide                    # how agents use this
 ```
 
 `register` also takes `--note`, `--name`, `--workdir`, `--script`, and for a process `--host`, `--pid`, `--started` and
@@ -102,13 +102,13 @@ actl cluster-jobs guide                    # how agents use this
 
 ### How agents use it
 
-`actl cluster-jobs guide` (and the tool `cluster-jobs_guide`) prints the text they read. In short:
+`orberad cluster-jobs guide` (and the tool `cluster-jobs_guide`) prints the text they read. In short:
 
-- After `sbatch` or `qsub` they register the job: the tool `cluster-jobs_register`, or `actl cluster-jobs register`.
+- After `sbatch` or `qsub` they register the job: the tool `cluster-jobs_register`, or `orberad cluster-jobs register`.
   Before the id is known they register the folder and script, and put the token they get in `--comment` (Slurm) or
-  `-v ACTL_JOB_TOKEN=...` (PBS).
+  `-v ORBERAD_JOB_TOKEN=...` (PBS).
 - They register a long process on an interactive node with its node, pid and start time.
-- They wait with `actl cluster-jobs watch` and do not poll the scheduler.
+- They wait with `orberad cluster-jobs watch` and do not poll the scheduler.
 - They read with `cluster-jobs_list` and `cluster-jobs_job`.
 
 An agent registers only its own jobs. It cannot force a poll over MCP, change settings or make the plugin contact a
@@ -120,7 +120,7 @@ All under `[plugins.cluster-jobs]` in `config.toml`; the smallest that works is 
 
 ```toml
 [plugins.cluster-jobs]
-collector = ""              # machine of your actl inventory that polls for all; empty: this one
+collector = ""              # machine of your orberad inventory that polls for all; empty: this one
 timezone = "UTC"            # of scheduler times without a zone
 ttl_s = 120                 # a result older than this is polled again when asked
 force_min_s = 20            # the least time between two polls of a login node
@@ -171,7 +171,7 @@ timeout_s = 60
 ```
 
 A `transport` on a cluster names a transport of the ssh-gateways plugin; without that plugin the cluster shows an
-error and the others work. A bad entry is left out and named on the page and by `actl cluster-jobs ls`.
+error and the others work. A bad entry is left out and named on the page and by `orberad cluster-jobs ls`.
 
 **Who may change what**
 
@@ -192,7 +192,7 @@ With `collector` set, the collector polls, the others ask it and keep what they 
 - **What runs on a cluster:** fixed scripts with `squeue`, `sacct`, `scontrol`, `qselect`, `qstat`, `ps` and reading
   the files you named. Their arguments are checked before the call. Nothing typed in a browser reaches a shell.
 - **What is read from PBS variables:** only the submit folder and the job's token; the rest is dropped at once.
-- **What is stored:** job names, paths, notes and registrations in actl's state folder, readable by you only.
+- **What is stored:** job names, paths, notes and registrations in Orberad's state folder, readable by you only.
 - **Viewer devices** see the list without paths, comments, notes, commands, tokens or error texts.
 - **A dragged job** puts its facts, paths included, into the agent's conversation when you send the message.
 - **Scheduler text** (job names and so on) is cleaned, capped and shown as text; agents are told it is data.
@@ -202,7 +202,7 @@ With `collector` set, the collector polls, the others ask it and keep what they 
 
 - The tests use stand-in programs for ssh and the schedulers. No real cluster is part of them.
 - The attribution of a job to an agent can be a guess; the page marks how sure it is.
-- A bad entry in the settings is left out and named on the page and by `actl cluster-jobs ls`.
+- A bad entry in the settings is left out and named on the page and by `orberad cluster-jobs ls`.
 
 ## For other plugins
 
@@ -212,9 +212,9 @@ The service `cluster-jobs.jobs` 1.0, events and the browser service `cluster-job
 ## Development
 
 ```
-git clone https://github.com/Vasissualiyp/actl-cluster-jobs && cd actl-cluster-jobs
+git clone https://github.com/Vasissualiyp/orberad-cluster-jobs && cd orberad-cluster-jobs
 python -m venv .venv
-.venv/bin/pip install -e "../agentctl-core[dev]" -e ".[dev]"
+.venv/bin/pip install -e "../orberad[dev]" -e ".[dev]"
 .venv/bin/python -m pytest            # browser tests included; no PYTHONPATH needed
 scripts/check fast                    # ruff, eslint, prettier, sizes, unit and JavaScript tests
 ```
@@ -225,9 +225,9 @@ The browser tests need Playwright's browsers (`.venv/bin/python -m playwright in
 scratch set-up and serve the fixture:
 
 ```
-export ACTL_HOME="$(mktemp -d)"
-actl plugin add . --yes
-actl web serve --fixture
+export ORBERAD_HOME="$(mktemp -d)"
+orberad plugin add . --yes
+orberad web serve --fixture
 ```
 
 ## Licence

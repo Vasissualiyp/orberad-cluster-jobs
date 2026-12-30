@@ -13,8 +13,8 @@ import secrets
 from collections.abc import Callable
 from typing import Any
 
-from agentctl_core.kernel import log
-from agentctl_core.kernel.errors import ActlError, RateLimited, Refused, StoreError
+from orberad.kernel import log
+from orberad.kernel.errors import OrberadError, RateLimited, Refused, StoreError
 
 from . import norm, view
 from .registry import hint_for, identity, process_id
@@ -40,7 +40,7 @@ class Remote:
         try:
             payload = {"clusters": clusters if force else None, "force": force}
             answer = self._ask("view", payload)
-        except (ActlError, TimeoutError) as exc:
+        except (OrberadError, TimeoutError) as exc:
             return view.only(self._stale(exc), clusters)
         if not (force and clusters):  # a forced answer for some clusters is not the whole view
             self._cached = (self._clock.now(), answer)
@@ -89,7 +89,7 @@ class Remote:
         }
         try:
             answer = self._send(item)
-        except (ActlError, TimeoutError) as exc:
+        except (OrberadError, TimeoutError) as exc:
             if not _unreachable(exc):
                 raise
             return self._queue(item, token)
@@ -102,7 +102,7 @@ class Remote:
     def _ask_or_refuse(self, op: str, payload: dict, timeout: float = TIMEOUT_S) -> dict:
         try:
             return self._ask(op, payload, timeout)
-        except (ActlError, TimeoutError) as exc:
+        except (OrberadError, TimeoutError) as exc:
             if not _unreachable(exc):
                 raise
             raise Refused("host_down", f"collector {self._collector} unreachable") from exc
@@ -185,7 +185,7 @@ class Remote:
                 if self._clock.now() - left[0]["at"] <= QUEUE_KEPT_S:
                     try:
                         self._send(left[0])
-                    except (ActlError, TimeoutError) as exc:
+                    except (OrberadError, TimeoutError) as exc:
                         if _unreachable(exc) or isinstance(exc, RateLimited):
                             break
                         log.get("cluster-jobs").warning("queued registration refused: %s", exc)

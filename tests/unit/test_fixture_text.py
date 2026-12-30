@@ -3,15 +3,15 @@
 import logging
 
 import pytest
-from agentctl_core.kernel.clock import FakeClock
-from agentctl_core.kernel.store import JsonStore
+from orberad.kernel.clock import FakeClock
+from orberad.kernel.store import JsonStore
 
-from actl_cluster_jobs import fixture, fixture_text, view
-from actl_cluster_jobs.attrib import Context, attribute
-from actl_cluster_jobs.collector import Collector
-from actl_cluster_jobs.evidence import AgentFacts, History, Mentions
-from actl_cluster_jobs.registry import Registry
-from actl_cluster_jobs.transitions import diff
+from orberad_cluster_jobs import fixture, fixture_text, view
+from orberad_cluster_jobs.attrib import Context, attribute
+from orberad_cluster_jobs.collector import Collector
+from orberad_cluster_jobs.evidence import AgentFacts, History, Mentions
+from orberad_cluster_jobs.registry import Registry
+from orberad_cluster_jobs.transitions import diff
 
 PURPOSES = ("stream", "parent", "background", "handoff", "unseen")
 REFS = {purpose: f"box1/claude-{purpose}" for purpose in PURPOSES}

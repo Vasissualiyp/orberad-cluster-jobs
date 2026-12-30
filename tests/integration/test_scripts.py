@@ -8,9 +8,9 @@ import time
 
 import pytest
 
-from actl_cluster_jobs import commands, pbs, procs, reach, slurm
-from actl_cluster_jobs.settings import Cluster
 from cj_world import World, past_row, queue_row
+from orberad_cluster_jobs import commands, pbs, procs, reach, slurm
+from orberad_cluster_jobs.settings import Cluster
 
 SLURM = Cluster(name="cluster1", scheduler="slurm", ssh="cluster1-login")
 PBS = Cluster(name="cluster2", scheduler="pbs", ssh="cluster2-login")

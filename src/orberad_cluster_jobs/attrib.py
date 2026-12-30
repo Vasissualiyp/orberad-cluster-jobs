@@ -7,10 +7,10 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any
 
-from agentctl_core.kernel.clock import parse
+from orberad.kernel.clock import parse
 
-from actl_cluster_jobs.evidence import AgentFacts, History, Mentions
-from actl_cluster_jobs.waiting import waiting_on
+from orberad_cluster_jobs.evidence import AgentFacts, History, Mentions
+from orberad_cluster_jobs.waiting import waiting_on
 
 SLACK_S = 120
 MENTION_BEFORE_S = 30 * 60

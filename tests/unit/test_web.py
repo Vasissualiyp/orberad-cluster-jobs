@@ -1,4 +1,4 @@
-"""The routes on a real `actl web serve`, the stand-ins as its clusters; and on the fixture."""
+"""The routes on a real `orberad web serve`, the stand-ins as its clusters; and on the fixture."""
 
 import json
 import os
@@ -6,9 +6,9 @@ import pwd
 from urllib.parse import quote
 
 import pytest
-from agentctl_core.testing import plugins
-from agentctl_core.testing.tmux import wait_for
-from agentctl_core.testing.web import ServerProcess, pair
+from orberad.testing import plugins
+from orberad.testing.tmux import wait_for
+from orberad.testing.web import ServerProcess, pair
 
 from cj_app import TREE, home, make_world
 from cj_world import queue_row
@@ -20,7 +20,7 @@ API = "/api/x/cluster-jobs"
 def server(tmp_path, monkeypatch):
     world = make_world(tmp_path, monkeypatch)
     world.say("squeue", queue_row())
-    with ServerProcess(env={"ACTL_HOME": str(home())}) as running:
+    with ServerProcess(env={"ORBERAD_HOME": str(home())}) as running:
         running.session = pair(running.url, running.pair_link)
         running.world = world
         yield running
@@ -109,7 +109,7 @@ def test_an_array_id_with_brackets_is_found_by_its_encoded_url(tmp_path, monkeyp
     }
     world.say("qselect", "3200[].pbs1\n")
     world.say("qstat", json.dumps({"Jobs": {"3200[].pbs1": array}}))
-    with ServerProcess(env={"ACTL_HOME": str(home())}) as running:
+    with ServerProcess(env={"ORBERAD_HOME": str(home())}) as running:
         owner = pair(running.url, running.pair_link)
         (found,) = wait_for(lambda: jobs(owner), timeout=30)
         got = owner.get(f"{API}/jobs/cluster2/{quote(found['id'], safe='')}")

@@ -317,7 +317,7 @@ function nothing(D) {
     h('p', {
       text:
         'ssh names an alias of your ~/.ssh/config that works without a prompt; ' +
-        'host names a machine of your actl inventory instead.',
+        'host names a machine of your orberad inventory instead.',
     }),
     h('p', {
       text: 'These settings are read from config.toml only; restart the web server after a change.',
