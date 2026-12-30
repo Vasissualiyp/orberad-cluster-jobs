@@ -1,0 +1,174 @@
+/* The Jobs page, second part: cards, the empty page, the detail and the narrow layout. */
+
+/* cards */
+.cj-cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  margin-top: var(--s2);
+}
+.cj-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  min-width: 0;
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--border-control);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  cursor: pointer;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.cj-card.sub {
+  margin-left: var(--s4);
+}
+.cj-card.c-running {
+  border-left-color: var(--w-working);
+}
+.cj-card.c-pending {
+  border-left-color: var(--w-needs_permission);
+}
+.cj-card.c-failed {
+  border-left-color: var(--w-error);
+}
+.cj-card.c-done {
+  border-left-color: var(--w-done);
+}
+.cj-l1 {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-width: 0;
+}
+.cj-l1 .cj-clip {
+  flex: 1;
+  min-width: 0;
+}
+.cj-l1 b,
+.cj-l1 .cj-state {
+  flex: none;
+}
+.cj-l2 {
+  font-size: var(--t-sm);
+  overflow-wrap: anywhere;
+}
+.cj-l3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+  font-size: var(--t-sm);
+}
+
+/* nothing configured */
+.cj-none {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s3);
+  max-width: 40em;
+  padding-top: var(--s5);
+}
+.cj-none h2 {
+  margin: 0;
+  font-size: var(--t-xl);
+  line-height: var(--lh-xl);
+}
+.cj-example {
+  align-self: stretch;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+  padding: var(--s3);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  font-size: var(--t-code);
+  line-height: var(--lh-code);
+}
+
+/* the detail: a column at the right of a wide screen, the whole height of a phone */
+dialog.sheet.cj-side {
+  width: min(32rem, calc(100vw - var(--s6)));
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 0 0 auto;
+  border-width: 0 0 0 1px;
+  border-radius: 0;
+}
+.cj-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+.cj-dhead {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+}
+.cj-drow {
+  display: grid;
+  grid-template-columns: 9.5em minmax(0, 1fr) auto;
+  gap: var(--s1) var(--s2);
+  align-items: baseline;
+  font-size: var(--t-sm);
+}
+.cj-dval {
+  overflow-wrap: anywhere;
+}
+.cj-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-top: var(--s3);
+}
+
+.cj.compact .cj-columns,
+.cj.compact .cj-groupby {
+  display: none;
+}
+.cj.compact .cj-bar input.cj-search {
+  max-width: none;
+}
+/* the six states share the width, none is cut off */
+.cj.compact .cj-states {
+  flex: 1 1 100%;
+}
+.cj.compact .cj-states button {
+  flex: 1 1 auto;
+  padding: 0 2px;
+}
+/* the refresh button keeps the right end of a header's first line */
+.cj.compact .cj-ghead {
+  padding-right: calc(var(--hit) + var(--s2));
+}
+.cj.compact .cj-ghead .cj-refresh {
+  position: absolute;
+  top: var(--s1);
+  right: 0;
+}
+.cj.compact .cj-ghead .cj-spacer {
+  display: none;
+}
+.cj.compact .cj-counts,
+.cj.compact .cj-capacity {
+  line-height: var(--lh-xs);
+}
+@media (max-width: 719px) {
+  .cj-body {
+    padding: 0 var(--s3) var(--s6);
+  }
+  .cj .cj-wide {
+    display: none;
+  }
+  .cj-drow {
+    grid-template-columns: 7.5em minmax(0, 1fr) auto;
+  }
+  dialog.sheet.cj-side {
+    width: 100vw;
+    max-width: 100vw;
+    border-width: 0;
+  }
+}

@@ -1,0 +1,39 @@
+manifest = 1
+id = "cluster-jobs"
+name = "Cluster jobs"
+version = "0.1.0"
+description = "Your Slurm, PBS and tagged-process jobs in one list, with the agent that submitted each."
+license = "AGPL-3.0-or-later"
+
+[requires]
+core = ">=1.13,<2"
+
+[optional]
+ssh-gateways = ">=0.1,<1"
+
+[python]
+dependencies = []
+
+[system]
+commands = [
+  { name = "ssh", reason = "reaches the login node of each cluster with your own keys and ssh config; not needed while no cluster is configured", optional = true, check = ["ssh", "-V"] },
+]
+services = [
+  { name = "Slurm or PBS", reason = "the schedulers whose job lists are read; you need an account on the cluster", setting = "clusters" },
+]
+
+[uses]
+network = [
+  "ssh to the login and interactive nodes named in [plugins.cluster-jobs]",
+  "the collector machine through actl node calls",
+]
+files = ["on login nodes, read only: the snapshot_file and csv files named in the settings"]
+programs = [
+  "ssh",
+  "on login nodes: sh, squeue, sacct, scontrol, qselect, qstat, grep, ps, head, tail, id",
+  "the model_fallback command, only when switched on",
+]
+
+[entry]
+python = "actl_cluster_jobs:contributor"
+node = "actl_cluster_jobs.node:contributor"

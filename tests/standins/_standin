@@ -1,0 +1,19 @@
+#!/bin/sh
+# A stand-in for one scheduler program, for tests. It prints $CJ_STANDIN/<name>.out, says
+# $CJ_STANDIN/<name>.err and ends with the code in $CJ_STANDIN/<name>.rc (0 without the files).
+# <name> depends on the arguments where the plugin asks two kinds of question.
+name=${0##*/}
+for word in "$@"; do
+  case "$name:$word" in
+    squeue:--start) name=squeue_start ;;
+    sacct:-j) name=sacct_job ;;
+    qselect:-x) name=qselect_history ;;
+    qstat:-x) name=qstat_history ;;
+  esac
+done
+answer="${CJ_STANDIN:?}/$name"
+printf '%s\n' "$name $*" >>"$CJ_STANDIN/calls"
+[ -f "$answer.out" ] && cat "$answer.out"
+[ -f "$answer.err" ] && cat "$answer.err" >&2
+[ -f "$answer.rc" ] && exit "$(cat "$answer.rc")"
+exit 0

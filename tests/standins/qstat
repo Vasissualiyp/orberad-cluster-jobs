@@ -1,0 +1,3 @@
+#!/bin/sh
+# A stand-in for qstat: see _standin.
+. "${0%/*}/_standin"

@@ -1,0 +1,11 @@
+#!/bin/sh
+# A stand-in for ssh, for tests: the remote words run here with a local sh. An alias listed in
+# $CJ_STANDIN/down does not answer. Nothing is ever contacted.
+while [ $# -gt 0 ] && [ "$1" != "--" ]; do shift; done
+[ $# -eq 3 ] || { echo "stand-in ssh: expected -- alias command" >&2; exit 255; }
+printf '%s\n' "ssh $2" >>"${CJ_STANDIN:?}/calls"
+if [ -f "$CJ_STANDIN/down" ] && grep -qxF -- "$2" "$CJ_STANDIN/down"; then
+  echo "ssh: connect to host $2 port 22: Connection refused" >&2
+  exit 255
+fi
+exec sh -c "$3"
