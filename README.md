@@ -1,5 +1,7 @@
 # orberad-cluster-jobs
 
+<img src="docs/orberad.svg" align="right" width="72" alt="The logo of Orberad">
+
 A plugin of [Orberad](https://github.com/Vasissualiyp/orberad): one list of your batch jobs on all your
 clusters, beside the agents that submitted them.
 
